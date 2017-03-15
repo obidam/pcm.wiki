@@ -20,9 +20,9 @@ Here are scripts to introduce you with the toolbox
 ## Example 1: Classify a single profile
 
     % Load a classification model structure:
-    PCM = pcmload('Argo-NATL-PCM-model.nc');
+    PCM = pcmload('Argo-NATL-PCM-model.nc'); % Netcdf file can be downloaded here: http://doi.org/10.17882/47106
 
-    % Load an Argo profile (using the LOPS library):
+    % Load an Argo profile (using the LOPS-Argo Matlab library):
     [Co,Dim] = libargo.read_netcdf_allthefile('6900828_prof.nc');
     pres = Co.pres_adjusted.data(10,:);
     dpt  = -(pres(:)*1.019716); % % Convert pressure to depth (rough approximation for demonstration purpose only)
@@ -31,17 +31,17 @@ Here are scripts to introduce you with the toolbox
     % Classify the new Argo profile:
     [POST LABEL] = pcmpredict(PCM,dpt,temp) % Note that dpt and temp MUST be (z,:)
 
-Note that the above script use the LOPS Argo Matlab toolbox to load the Argo netcdf data:
+Note that the above script use the LOPS-Argo Matlab toolbox to load the Argo netcdf data:
 
     addpath('forge-lpoargo'); % svn checkout https://forge.ifremer.fr/svn/lpoargo/projects/matlab forge-lpoargo
 
 ## Example 2: Classify a gridded field
 
     % Load a classification model structure:
-    PCM = pcmload('Argo-NATL-PCM-model.nc');
+    PCM = pcmload('Argo-NATL-PCM-model.nc'); % Netcdf file can be downloaded here: http://doi.org/10.17882/47106
 
     % Load ISAS snapshot
-    ncfile = 'NRTOAGL01_20161015_fld_TEMP.nc';
+    ncfile = 'NRTOAGL01_20161015_fld_TEMP.nc'; % ISAS OI DATA can be downloaded here: http://doi.org/10.17882/45945
     temp = ncread(ncfile,'TEMP'); % lon/lat/dpt
     temp = permute(temp,[3 2 1]); % Because PCM works in dpt/lat/lon
     dpth = -double(ncread(ncfile,'depth')); % Because PCM work with negatively defined depth axis
